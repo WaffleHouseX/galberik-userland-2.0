@@ -6,7 +6,6 @@ import struct
 import sys
 
 HOST_MATCH = "manuals.playstation"
-BLOCK_MATCHES = ("playstation", "sonyentertainmentnetwork", "scea")
 QTYPE_A = 1
 QCLASS_IN = 1
 FLAG_QR = 0x8000
@@ -135,8 +134,6 @@ def handle_query(message, ip, upstream, noforward):
     if HOST_MATCH in domain:
         print(">> Matched Request to this computer - " + name, flush=True)
         return answer_a(identifier, question, ip)
-    if any(token in domain for token in BLOCK_MATCHES):
-        return nxdomain(identifier, question)
     if noforward:
         print(">> Don't Forward " + name, flush=True)
         return nxdomain(identifier, question)

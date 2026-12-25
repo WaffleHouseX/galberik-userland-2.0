@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+host-log.txt
+beacon-log.txt
+document/en/ps5/index-galberik.html

