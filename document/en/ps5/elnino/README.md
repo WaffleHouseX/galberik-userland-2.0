@@ -36,7 +36,13 @@ See the root `README.md` for full steps and troubleshooting.
 
 ## Credits
 
-- **BreadJS**, **Ascend** & **GK1899** — authors
+- **BreadJS**, **Ascend** & **GK1899** — authors of the original ElNino jailbreak
+  that this 14.42 port is based on
+- **GhostWaddles** — 14.42 jailbreak port and fd-table reclaim fix, automatic
+  payload loading, and the self-host kit and GitHub repository
+- **Mykhal**, **Xae**, **Fat**, **Tuffer**, **TheRealDavid**, **RMiHARG**,
+  **Penny**, **Drastic** — helped make the payloads work on firmware 14.42 and
+  tested them
 - **SSN (Jaden Miller)** — gave us userland R/W
 - **TFujiwara** — gave NaN subscription for GLM 5.3
 - **discodrew** — for using Claude subscription

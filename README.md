@@ -171,17 +171,41 @@ README.md
 LICENSE
 ```
 
-## Credits and license
+## Credits
 
-- **Galberik Userland 2.0** by [Andrew-dll](https://github.com/Andrew-dll/galberik-userland-2.0)
-  — base HTTPS/DNS host and the original userland chain. MIT license.
-- **ElNino** by BreadJS, Ascend and GK1899 — WebKit chain. The 14.42 offsets,
-  the fd-table reclaim fix, payload autoload and payload delivery were added
-  in this fork.
-- **Payloads** by their authors: Fenix46 (kstuff-ng 14.23 fork),
-  drakmor (ShadowMountPlus), ItsJokerZz (nexHEN), PLK (pldmgr).
-- ElNino credits: SSN (Jaden Miller), TFujiwara, discodrew, UnknownLabs
-  community. See `document/en/ps5/elnino/README.md`.
+**14.42 jailbreak and self-host kit**
+
+- **GhostWaddles** — got the jailbreak working on firmware 14.42 (offset port,
+  fd-table reclaim fix), added automatic payload loading from the PC host, and
+  made this self-host kit and GitHub repository.
+- **Mykhal**, **Xae**, **Fat**, **Tuffer**, **TheRealDavid**, **RMiHARG**,
+  **Penny**, **Drastic** — helped make the payloads work on firmware 14.42 and
+  tested them.
+
+**Based on**
+
+- **BreadJS**, with **Ascend** and **GK1899** — made the original ElNino
+  jailbreak that this 14.42 port is based on.
+- [Andrew-dll](https://github.com/Andrew-dll/galberik-userland-2.0) — Galberik
+  Userland 2.0, the base HTTPS and DNS host and the original userland chain.
+
+**Payload authors**
+
+- **Fenix46** — kstuff-ng 14.23 fork (kstuff)
+- **drakmor** — ShadowMountPlus
+- **ItsJokerZz** — nexHEN
+- **PLK** — Payload Manager (pldmgr)
+
+**ElNino credits**
+
+- **SSN (Jaden Miller)** — gave userland R/W
+- **TFujiwara** — gave NaN subscription for GLM 5.3
+- **discodrew** — used Claude subscription
+- **UnknownLabs community** — thanks for the ride and the fun calls
+
+See `document/en/ps5/elnino/README.md` for more ElNino credits.
+
+## License
 
 This project is MIT licensed. See [LICENSE](LICENSE). The third-party ELF
 payloads keep their own licenses.
